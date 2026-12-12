@@ -11,7 +11,7 @@ const COLLECTIONS = [
 
 export const BackupTool = {
   async exportAllJSON() {
-    const snapshot = { exportedAt: new Date().toISOString(), version: '2.0', data: {} };
+    const snapshot = { exportedAt: new Date().toISOString(), version: '3.0', data: {} };
     for (const col of COLLECTIONS) {
       snapshot.data[col] = await DB.getAll(col);
     }

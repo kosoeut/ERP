@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // အခြေခံ Collection များအားလုံးကို Login ဝင်ထားသော ဝန်ထမ်းများသာ ဝင်သုံးခွင့်ပြုမည်
+    match /{collection}/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Audit Log ကို ဖျက်ခြင်း/ပြင်ခြင်း မပြုနိုင်အောင် ကာကွယ်ထားမည်
+    match /auditLogs/{logId} {
+      allow read, create: if isSignedIn();
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,3 +1,10 @@
+import { USE_FIREBASE } from './config/firebase-config.js';
+import { DB } from './core/db.js';
+import { Auth } from './core/auth.js';
+import { Scanner } from './core/scanner.js';
+import { i18n } from './core/i18n.js';
+import { Utils } from './core/utils.js';
+
 import { renderDashboard } from './modules/dashboard.js';
 import { renderProducts } from './modules/products.js';
 import { renderBOM } from './modules/bom.js';
